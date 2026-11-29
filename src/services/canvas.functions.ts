@@ -80,7 +80,7 @@ function itemType(item: CanvasPlannerItem): AcademicItem["type"] {
 }
 
 export const verifyCanvasToken = createServerFn({ method: "POST" })
-  .inputValidator(tokenInput)
+  .validator(tokenInput)
   .handler(async ({ data: token }): Promise<{ name: string } | null> => {
     if (!token) return null;
     const user = await canvasGet<{ name: string }>("/users/self", token);
@@ -88,7 +88,7 @@ export const verifyCanvasToken = createServerFn({ method: "POST" })
   });
 
 export const getCanvasCourses = createServerFn({ method: "POST" })
-  .inputValidator(tokenInput)
+  .validator(tokenInput)
   .handler(async ({ data: token }): Promise<Course[] | null> => {
     const courses = await canvasGet<CanvasCourse[]>(
       "/courses?enrollment_state=active&per_page=100&include[]=term&include[]=teachers&include[]=total_scores",
@@ -118,7 +118,7 @@ export const getCanvasCourses = createServerFn({ method: "POST" })
   });
 
 export const getCanvasAssignments = createServerFn({ method: "POST" })
-  .inputValidator(tokenInput)
+  .validator(tokenInput)
   .handler(async ({ data: token }): Promise<AcademicItem[] | null> => {
     const start = new Date();
     const end = new Date(start.getTime() + UPCOMING_DAYS * 86_400_000);

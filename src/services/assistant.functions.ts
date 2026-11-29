@@ -31,7 +31,7 @@ async function studentContext(canvasToken: string | null): Promise<string> {
 }
 
 export const askAssistant = createServerFn({ method: "POST" })
-  .inputValidator((request: AssistantRequest) => request)
+  .validator((request: AssistantRequest) => request)
   .handler(async ({ data: { turns, profile, canvasToken } }): Promise<{ reply: string | null }> => {
     const apiKey = process.env["ANTHROPIC_API_KEY"];
     // No key configured: let the client fall back to the offline mock assistant.
